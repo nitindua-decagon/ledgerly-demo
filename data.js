@@ -1,7 +1,7 @@
-/* Ledgerly demo data + tiny store. Org: Harbor Light Community Kitchen (nonprofit, books in Ledgerly,
+/* Ledgerly demo data + tiny store. Org: Harbor Kitchen (nonprofit, books in Ledgerly,
    paid through BillGO, no API connection). State persists in localStorage; "Reset data" clears it. */
 window.LEDGERLY = (function () {
-  const ORG = { name: 'Harbor Light Community Kitchen', short: 'Harbor Light', user: 'Marcus Lee', email: 'ap@harborlightkitchen.org', bank: 'Community First Bank ••7731' };
+  const ORG = { name: 'Harbor Kitchen', short: 'Harbor Kitchen', user: 'Marcus Lee', email: 'ap@harborkitchen.org', bank: 'Community First Bank ••7731' };
   const SEED = [
     { id: 'INV-0214', contact: 'Cedar Grove Senior Center', issued: '2026-09-18', due: '2026-10-18', items: [['Weekday meal service, September (210 meals)', 210, 9.5]], paid: [{ date: '2026-10-05', amount: 1995.0, ref: 'PMT-20380', via: 'BillGO card payment' }] },
     { id: 'INV-0215', contact: 'City of Fairview, Parks Dept', issued: '2026-09-25', due: '2026-10-25', items: [['Catering: Harvest Festival volunteer lunch', 1, 1860.0]], paid: [] },

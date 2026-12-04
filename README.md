@@ -4,7 +4,7 @@ A made-up cloud accounting product, so no vendor branding or terms of service ar
 Static HTML, state in the browser's localStorage, hostable on GitHub Pages or Netlify as is.
 Dex's hosted browser needs a public URL; localhost will not work for the recording or the runs.
 
-Organization: Harbor Light Community Kitchen (nonprofit, paid through BillGO, books in Ledgerly, no API connection).
+Organization: Harbor Kitchen (nonprofit, paid through BillGO, books in Ledgerly, no API connection).
 User: Marcus Lee.
 
 Hosted at https://nitindua-decagon.github.io/ledgerly-demo/ (GitHub Pages, repo nitindua-decagon/ledgerly-demo, public).
