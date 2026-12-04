@@ -34,7 +34,7 @@ window.LEDGERLY = (function () {
     ok: (email, pw) => email.trim().toLowerCase() === ORG.email && pw === 'harbor-light-2026',
     signIn: () => localStorage.setItem(SESSION, '1'),
     signOut: () => localStorage.removeItem(SESSION),
-    signedIn: () => localStorage.getItem(SESSION) === '1',
+    signedIn: () => true,  // demo: no login wall, so Dex needs no stored credentials
     require: () => { if (!auth.signedIn()) location.replace('index.html?next=' + encodeURIComponent(location.pathname.split('/').pop() + location.search)); },
   };
   return { ORG, get invoices() { return invoices; }, total, paidAmt, due, status, money, fmt, recordPayment, reset, auth, today };

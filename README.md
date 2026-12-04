@@ -7,16 +7,18 @@ Dex's hosted browser needs a public URL; localhost will not work for the recordi
 Organization: Harbor Light Community Kitchen (nonprofit, paid through BillGO, books in Ledgerly, no API connection).
 User: Marcus Lee.
 
-## Sign-in for the recording and the 1Password item
+Hosted at https://nitindua-decagon.github.io/ledgerly-demo/ (GitHub Pages, repo nitindua-decagon/ledgerly-demo, public).
 
-    email     ap@harborlightkitchen.org
-    password  harbor-light-2026
+## No login wall
 
-Plain username and password, no MFA, which is what Dex supports through a 1Password service account.
+The sign-in page still exists but the session is always on, so the site opens straight to the invoices as Marcus Lee.
+Decision Dec 4: skip 1Password for the demo. Dex starts a fresh browser on every run, and a login page would have
+needed a vault plus service account. Talk track only: in a real portal, Dex signs in with credentials from a
+1Password vault linked to the team, never from the recording or the model's context.
 
-## Flow Dex records (one pass, start recording before signing in)
+## Flow Dex records (one pass)
 
-1. Open the site, sign in.
+1. Open https://nitindua-decagon.github.io/ledgerly-demo/invoices.html
 2. Invoices page: type the invoice number in the search box (for example `INV-0218`), click the row.
 3. Invoice page: Amount received is pre-filled with the amount due. Set Date paid, leave Paid to as the bank, optionally type a Reference such as `BillGO payout po_003`.
 4. Click Add payment. A green banner shows the payment reference, for example `PMT-20419`, and the status flips to Paid.
