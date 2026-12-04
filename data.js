@@ -1,5 +1,5 @@
 /* Ledgerly demo data + tiny store. Org: Harbor Light Community Kitchen (nonprofit, books in Ledgerly,
-   paid through BillGO, no API connection). State persists in localStorage; "Reset demo data" clears it. */
+   paid through BillGO, no API connection). State persists in localStorage; "Reset data" clears it. */
 window.LEDGERLY = (function () {
   const ORG = { name: 'Harbor Light Community Kitchen', short: 'Harbor Light', user: 'Marcus Lee', email: 'ap@harborlightkitchen.org', bank: 'Community First Bank ••7731' };
   const SEED = [

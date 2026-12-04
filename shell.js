@@ -13,7 +13,7 @@
   const nav = document.getElementById('nav');
   if (nav) nav.innerHTML = `<div class="brand"><span class="lg">L</span>Ledgerly</div><div class="org"><b>${L.ORG.name}</b>Nonprofit · FY 2026</div>` +
     items.map(([n, h, s]) => `<a href="${h}" class="${h !== '#' && (here === h || (h === 'invoices.html' && here === 'invoice.html')) ? 'active' : ''}">${s}${n}</a>`).join('') +
-    `<div class="foot"><a href="#" id="resetdemo">Reset demo data</a><br>Ledgerly demo · not a real product</div>`;
+    `<div class="foot"><a href="#" id="resetdemo">Reset data</a></div>`;
   const top = document.getElementById('topbar');
   if (top) top.innerHTML = `<div style="font-size:13px;color:var(--muted)">${L.ORG.name}</div><div class="user"><span>${L.ORG.user}</span><span class="av">${L.ORG.user.split(' ').map((w) => w[0]).join('')}</span><a href="#" id="signout" style="font-size:12.5px">Sign out</a></div>`;
   document.getElementById('signout')?.addEventListener('click', (e) => { e.preventDefault(); L.auth.signOut(); location.href = 'index.html'; });

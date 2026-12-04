@@ -1,30 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Sign in · Ledgerly</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
-<body>
-<div class="login">
-  <form class="box" id="login" autocomplete="off">
-    <div class="brand"><span class="lg">L</span>Ledgerly</div>
-    <h1>Sign in</h1>
-    <p class="sub">Accounting for small organizations.</p>
-    <label for="email">Email</label>
-    <input id="email" name="email" type="email" placeholder="you@organization.org" required>
-    <label for="password">Password</label>
-    <input id="password" name="password" type="password" placeholder="Password" required>
-    <button class="btn primary block" id="signin" type="submit">Sign in</button>
-    <div class="err" id="err"></div>
-    <p class="fine">Demo environment. No real money moves here.</p>
-  </form>
-</div>
-<script src="data.js"></script>
-<script>
-  const f = document.getElementById('login');
-  if (LEDGERLY.auth.signedIn()) location.replace('invoices.html');
-  f.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const ok = LEDGERLY.auth.ok(f.email.value, f.password.value);
-    document.getElementById('err').textContent = ok ? '' : 'That email and password do not match.';
-    if (ok) { LEDGERLY.auth.signIn(); const n = new URLSearchParams(location.search).get('next'); location.href = n || 'invoices.html'; }
-  });
-</script>
-</body></html>
+<html lang="en"><head><meta charset="utf-8"><title>Ledgerly</title>
+<meta http-equiv="refresh" content="0; url=invoices.html">
+<link rel="icon" href="favicon.svg">
+<script>location.replace('invoices.html');</script>
+</head><body></body></html>

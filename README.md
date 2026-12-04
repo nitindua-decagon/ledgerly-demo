@@ -11,7 +11,7 @@ Hosted at https://nitindua-decagon.github.io/ledgerly-demo/ (GitHub Pages, repo 
 
 ## No login wall
 
-The sign-in page still exists but the session is always on, so the site opens straight to the invoices as Marcus Lee.
+The root URL redirects to the invoices and the session is always on, so the site opens as Marcus Lee with no sign-in.
 Decision Dec 4: skip 1Password for the demo. Dex starts a fresh browser on every run, and a login page would have
 needed a vault plus service account. Talk track only: in a real portal, Dex signs in with credentials from a
 1Password vault linked to the team, never from the recording or the model's context.
@@ -28,7 +28,7 @@ Inputs for the Dex workflow: `invoice_number`, `amount`, `date_paid`, `reference
 ## Data
 
 Seven invoices, INV-0214 (paid) through INV-0220. INV-0218 for $1,240.00 is the one the demo records.
-"Reset demo data" in the left nav footer restores the seed, so the recording can be re-run.
+"Reset data" in the left nav footer restores the seed, so the recording can be re-run.
 
 ## Local preview
 
