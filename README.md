@@ -20,7 +20,7 @@ needed a vault plus service account. Talk track only: in a real portal, Dex sign
 
 1. Open https://nitindua-decagon.github.io/ledgerly-demo/invoices.html
 2. Invoices page: type the invoice number in the search box (for example `INV-0218`), click the row.
-3. Invoice page: Amount received is pre-filled with the amount due. Set Date paid, leave Paid to as the bank, optionally type a Reference such as `BillGO payout po_003`.
+3. Invoice page: Amount received is pre-filled with the amount due. Set Date paid, leave Paid to as the bank, optionally type a Reference such as `BillGO, Cedar Grove Senior Center, Oct 30`. The ledger always assigns its own payment id; the typed reference is kept as a memo on the payment.
 4. Click Add payment. A green banner shows the payment reference, for example `PMT-20419`, and the status flips to Paid.
 
 Inputs for the Dex workflow: `invoice_number`, `amount`, `date_paid`, `reference`. Output to read back: the reference in the banner and the new status.

@@ -25,7 +25,7 @@ window.LEDGERLY = (function () {
   function recordPayment(id, amount, date, ref, account) {
     const inv = invoices.find((i) => i.id === id); if (!inv) throw new Error('No such invoice');
     const n = 20419 + invoices.reduce((s, i) => s + i.paid.length, 0) - 1;  // first live payment is PMT-20419
-    const p = { date, amount: +Number(amount).toFixed(2), ref: ref || ('PMT-' + n), via: account || ORG.bank };
+    const p = { date, amount: +Number(amount).toFixed(2), ref: 'PMT-' + n, memo: (ref || '').trim(), via: account || ORG.bank };  // the ledger always assigns its own payment id; the typed reference is kept as a memo
     inv.paid.push(p); save(invoices); return p;
   }
   function reset() { localStorage.removeItem(KEY); invoices = JSON.parse(JSON.stringify(SEED)); }
