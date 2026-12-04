@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Invoices · Ledgerly</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="app">
+  <aside class="nav" id="nav"></aside>
+  <main class="page">
+    <div class="topbar" id="topbar"></div>
+    <div class="head">
+      <div><div class="crumbs">Sales</div><h1 class="title">Invoices</h1></div>
+      <div><button class="btn ghost" type="button">Export</button> <button class="btn primary" type="button">New invoice</button></div>
+    </div>
+    <div class="sum" id="sum"></div>
+    <div class="tabs"><a class="active" href="#">All</a><a href="#">Awaiting payment</a><a href="#">Overdue</a><a href="#">Paid</a></div>
+    <div class="toolbar"><input id="search" type="text" placeholder="Search by invoice number or contact" aria-label="Search invoices"><span style="color:var(--muted);font-size:12.5px" id="count"></span></div>
+    <div class="card"><table id="tbl"><thead><tr><th>Invoice</th><th>Contact</th><th>Issued</th><th>Due</th><th>Status</th><th class="num">Total</th><th class="num">Amount due</th></tr></thead><tbody></tbody></table></div>
+  </main>
+</div>
+<script src="data.js"></script><script src="shell.js"></script>
+<script>
+  LEDGERLY.auth.require();
+  const L = LEDGERLY, tb = document.querySelector('#tbl tbody'), q = document.getElementById('search');
+  function render() {
+    const term = q.value.trim().toLowerCase();
+    const rows = L.invoices.filter((i) => !term || i.id.toLowerCase().includes(term) || i.contact.toLowerCase().includes(term));
+    tb.innerHTML = rows.map((i) => { const st = L.status(i); return `<tr class="link" data-id="${i.id}"><td><b>${i.id}</b></td><td>${i.contact}</td><td>${L.fmt(i.issued)}</td><td>${L.fmt(i.due)}</td><td><span class="chip ${st}">${{ open: 'Awaiting payment', paid: 'Paid', overdue: 'Overdue', partial: 'Partially paid' }[st]}</span></td><td class="num">${L.money(L.total(i))}</td><td class="num"><b>${L.money(L.due(i))}</b></td></tr>`; }).join('') || '<tr><td colspan="7" class="empty">No invoices match.</td></tr>';
+    document.getElementById('count').textContent = rows.length + ' of ' + L.invoices.length;
+    const open = L.invoices.filter((i) => L.due(i) > 0);
+    document.getElementById('sum').innerHTML = `<div class="k"><span>Awaiting payment</span><b>${L.money(open.reduce((s, i) => s + L.due(i), 0))}</b></div><div class="k"><span>Overdue</span><b>${L.money(open.filter((i) => L.status(i) === 'overdue').reduce((s, i) => s + L.due(i), 0))}</b></div><div class="k"><span>Paid last 30 days</span><b>${L.money(L.invoices.flatMap((i) => i.paid).reduce((s, p) => s + p.amount, 0))}</b></div>`;
+  }
+  q.addEventListener('input', render);
+  tb.addEventListener('click', (e) => { const tr = e.target.closest('tr[data-id]'); if (tr) location.href = 'invoice.html?id=' + tr.dataset.id; });
+  render();
+</script>
+</body></html>

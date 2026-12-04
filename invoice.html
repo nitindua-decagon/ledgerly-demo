@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Invoice · Ledgerly</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="app">
+  <aside class="nav" id="nav"></aside>
+  <main class="page">
+    <div class="topbar" id="topbar"></div>
+    <div class="head">
+      <div><div class="crumbs"><a href="invoices.html">Invoices</a> / <span id="crumb"></span></div><h1 class="title" id="title"></h1></div>
+      <div><button class="btn ghost" type="button">Print</button> <button class="btn ghost" type="button">Send reminder</button></div>
+    </div>
+    <div class="banner hidden" id="banner"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><div><b>Payment recorded</b><span id="bannertext"></span><div class="ref" id="bannerref"></div></div></div>
+    <div class="inv">
+      <section class="card doc" id="doc"></section>
+      <aside class="side">
+        <div class="card" id="paybox">
+          <h3>Record a payment</h3>
+          <p class="m">Apply money received to this invoice.</p>
+          <form id="payform" autocomplete="off">
+            <label for="amount">Amount received</label>
+            <input id="amount" name="amount" type="number" step="0.01" min="0.01" required>
+            <label for="date">Date paid</label>
+            <input id="date" name="date" type="date" required>
+            <label for="account">Paid to</label>
+            <select id="account" name="account"><option>Community First Bank ••7731</option><option>Undeposited funds</option><option>Petty cash</option></select>
+            <label for="reference">Reference <span style="font-weight:400">(optional)</span></label>
+            <input id="reference" name="reference" type="text" placeholder="e.g. BillGO payout po_0xx">
+            <button class="btn primary block" id="addpayment" type="submit">Add payment</button>
+          </form>
+          <div class="hist" id="hist"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+<script src="data.js"></script><script src="shell.js"></script>
+<script>
+  LEDGERLY.auth.require();
+  const L = LEDGERLY, id = new URLSearchParams(location.search).get('id');
+  const inv = L.invoices.find((i) => i.id === id);
+  if (!inv) { document.getElementById('doc').innerHTML = '<div class="empty">Invoice not found.</div>'; document.getElementById('paybox').classList.add('hidden'); }
+  function render() {
+    const st = L.status(inv), total = L.total(inv), due = L.due(inv);
+    document.title = inv.id + ' · Ledgerly'; document.getElementById('crumb').textContent = inv.id; document.getElementById('title').textContent = inv.id + ' · ' + inv.contact;
+    document.getElementById('doc').innerHTML = `
+      <div class="row2"><div><div class="lbl">Billed to</div><b>${inv.contact}</b></div><div style="text-align:right"><div class="lbl">Status</div><span class="chip ${st}">${{ open: 'Awaiting payment', paid: 'Paid', overdue: 'Overdue', partial: 'Partially paid' }[st]}</span></div></div>
+      <div class="row2"><div><div class="lbl">Invoice number</div><b>${inv.id}</b></div><div><div class="lbl">Issued</div>${L.fmt(inv.issued)}</div><div><div class="lbl">Due</div>${L.fmt(inv.due)}</div><div style="text-align:right"><div class="lbl">Amount due</div><div class="big" id="amountdue">${L.money(due)}</div></div></div>
+      <table><thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr></thead><tbody>${inv.items.map(([d, q, p]) => `<tr><td>${d}</td><td class="num">${q}</td><td class="num">${L.money(p)}</td><td class="num">${L.money(q * p)}</td></tr>`).join('')}</tbody></table>
+      <div class="totals"><div><span>Subtotal</span><span>${L.money(total)}</span></div><div><span>Tax</span><span>$0.00</span></div><div><span>Total</span><span>${L.money(total)}</span></div><div><span>Paid</span><span>${L.money(L.paidAmt(inv))}</span></div><div class="due"><span>Amount due</span><span>${L.money(due)}</span></div></div>`;
+    document.getElementById('hist').innerHTML = inv.paid.length ? '<div class="lbl" style="font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:4px">Payments</div>' + inv.paid.map((p) => `<div class="h"><div><b>${L.money(p.amount)}</b> <span>${p.ref}</span></div><span>${L.fmt(p.date)}</span></div>`).join('') : '';
+    const f = document.getElementById('payform');
+    if (due <= 0) { f.classList.add('hidden'); document.querySelector('#paybox p.m').textContent = 'This invoice is fully paid.'; }
+    else { f.amount.value = due.toFixed(2); if (!f.date.value) f.date.value = L.today; }
+  }
+  document.getElementById('payform').addEventListener('submit', (e) => {
+    e.preventDefault(); const f = e.target;
+    const p = L.recordPayment(inv.id, f.amount.value, f.date.value, f.reference.value.trim(), f.account.value);
+    document.getElementById('bannertext').textContent = ` ${L.money(p.amount)} applied to ${inv.id} on ${L.fmt(p.date)}, paid to ${p.via}.`;
+    document.getElementById('bannerref').textContent = 'Reference ' + p.ref;
+    document.getElementById('banner').classList.remove('hidden');
+    render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  if (inv) render();
+</script>
+</body></html>
